@@ -1,4 +1,12 @@
-[gd_scene format=3 uid="uid://main_layout"]
+[gd_scene load_steps=8 format=3 uid="uid://main_layout"]
+
+[ext_resource type="Script" path="res://UI/Toolbar/ToolSelector.cs" id="1"]
+[ext_resource type="Script" path="res://UI/Toolbar/LevelSelector.cs" id="2"]
+[ext_resource type="Script" path="res://UI/Sidebar/BlockPalette.cs" id="3"]
+[ext_resource type="Script" path="res://Views/PlanView/PlanViewport.cs" id="4"]
+[ext_resource type="Script" path="res://Views/PlanView/PlanCamera.cs" id="5"]
+[ext_resource type="Script" path="res://Views/PlanView/PlanCursor.cs" id="6"]
+[ext_resource type="Script" path="res://UI/StatusBarController.cs" id="7"]
 
 [node name="MainLayout" type="VBoxContainer"]
 anchors_preset = 15
@@ -12,11 +20,16 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ToolbarPlaceholder" type="Label" parent="Toolbar"]
+[node name="ToolSelector" type="HBoxContainer" parent="Toolbar"]
 layout_mode = 2
-text = "[ Toolbar — Phase 1 ]"
-horizontal_alignment = 1
-vertical_alignment = 1
+script = ExtResource("1")
+
+[node name="ToolbarSep" type="VSeparator" parent="Toolbar"]
+layout_mode = 2
+
+[node name="LevelSelector" type="HBoxContainer" parent="Toolbar"]
+layout_mode = 2
+script = ExtResource("2")
 
 [node name="ContentArea" type="HSplitContainer" parent="."]
 layout_mode = 2
@@ -26,32 +39,48 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
-[node name="SidebarPlaceholder" type="Label" parent="ContentArea/Sidebar"]
+[node name="BlockPalette" type="VBoxContainer" parent="ContentArea/Sidebar"]
 layout_mode = 2
-text = "[ Sidebar — Block Palette ]"
-horizontal_alignment = 1
+size_flags_vertical = 3
+script = ExtResource("3")
 
-[node name="ViewportArea" type="Panel" parent="ContentArea"]
+[node name="PlanViewContainer" type="SubViewportContainer" parent="ContentArea"]
 layout_mode = 2
 size_flags_horizontal = 3
+stretch = true
 
-[node name="ViewportPlaceholder" type="Label" parent="ContentArea/ViewportArea"]
-layout_mode = 2
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "[ Viewport — Plan View ]"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="PlanSubViewport" type="SubViewport" parent="ContentArea/PlanViewContainer"]
+handle_input_locally = true
+render_target_update_mode = 4
+
+[node name="PlanViewport" type="Node2D" parent="ContentArea/PlanViewContainer/PlanSubViewport"]
+script = ExtResource("4")
+
+[node name="PlanCamera" type="Camera2D" parent="ContentArea/PlanViewContainer/PlanSubViewport/PlanViewport"]
+script = ExtResource("5")
+
+[node name="PlanCursor" type="Node2D" parent="ContentArea/PlanViewContainer/PlanSubViewport/PlanViewport"]
+script = ExtResource("6")
 
 [node name="StatusBar" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+script = ExtResource("7")
 
 [node name="StatusLabel" type="Label" parent="StatusBar"]
 layout_mode = 2
-text = "Ready — Level: Y=0"
+text = "Ready"
+
+[node name="StatusSep1" type="VSeparator" parent="StatusBar"]
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="StatusBar"]
+layout_mode = 2
+text = "Y: 0 (Ground)"
+
+[node name="StatusSep2" type="VSeparator" parent="StatusBar"]
+layout_mode = 2
+
+[node name="ToolLabel" type="Label" parent="StatusBar"]
+layout_mode = 2
+text = "Tool: Place"
