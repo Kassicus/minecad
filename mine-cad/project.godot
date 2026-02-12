@@ -12,7 +12,16 @@ config_version=5
 
 config/name="MineCad"
 config/features=PackedStringArray("4.5", "Forward Plus")
+run/main_scene="res://UI/MainLayout.tscn"
 config/icon="res://icon.svg"
+
+[autoload]
+
+AppController="res://AppController.cs"
+
+[dotnet]
+
+project/assembly_name="MineCad"
 
 [rendering]
 

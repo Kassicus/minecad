@@ -1,0 +1,17 @@
+[
+  { "id": 1,  "name": "Stone",        "category": "Natural",    "hatchPattern": "DiagonalLines",   "blueprintColor": "#808080" },
+  { "id": 2,  "name": "Cobblestone",  "category": "Natural",    "hatchPattern": "Organic",         "blueprintColor": "#6B6B6B" },
+  { "id": 3,  "name": "Stone Brick",  "category": "Building",   "hatchPattern": "CrossHatch",      "blueprintColor": "#7A7A7A" },
+  { "id": 4,  "name": "Brick",        "category": "Building",   "hatchPattern": "CrossHatch",      "blueprintColor": "#9B4A3C" },
+  { "id": 5,  "name": "Oak Planks",   "category": "Wood",       "hatchPattern": "HorizontalLines", "blueprintColor": "#B8945F" },
+  { "id": 6,  "name": "Spruce Planks","category": "Wood",       "hatchPattern": "HorizontalLines", "blueprintColor": "#6B4E2E" },
+  { "id": 7,  "name": "Oak Log",      "category": "Wood",       "hatchPattern": "VerticalLines",   "blueprintColor": "#A0784A" },
+  { "id": 8,  "name": "Glass",        "category": "Transparent","hatchPattern": "Clear",           "blueprintColor": "#C8E0F0", "isTransparent": true },
+  { "id": 9,  "name": "Glass Pane",   "category": "Transparent","hatchPattern": "Clear",           "blueprintColor": "#C8E0F0", "isTransparent": true },
+  { "id": 10, "name": "Dirt",         "category": "Natural",    "hatchPattern": "Organic",         "blueprintColor": "#8B6B3D" },
+  { "id": 11, "name": "Grass Block",  "category": "Natural",    "hatchPattern": "Organic",         "blueprintColor": "#5D8A3C" },
+  { "id": 12, "name": "Sand",         "category": "Natural",    "hatchPattern": "Dots",            "blueprintColor": "#D4C484" },
+  { "id": 13, "name": "Gravel",       "category": "Natural",    "hatchPattern": "Dots",            "blueprintColor": "#858585" },
+  { "id": 14, "name": "Iron Block",   "category": "Mineral",    "hatchPattern": "SolidFill",       "blueprintColor": "#C8C8C8" },
+  { "id": 15, "name": "Diamond Block","category": "Mineral",    "hatchPattern": "SolidFill",       "blueprintColor": "#4AEDD9" }
+]

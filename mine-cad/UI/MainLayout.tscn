@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://main_layout"]
+
+[node name="MainLayout" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Toolbar" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ToolbarPlaceholder" type="Label" parent="Toolbar"]
+layout_mode = 2
+text = "[ Toolbar — Phase 1 ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContentArea" type="HSplitContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Sidebar" type="VBoxContainer" parent="ContentArea"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="SidebarPlaceholder" type="Label" parent="ContentArea/Sidebar"]
+layout_mode = 2
+text = "[ Sidebar — Block Palette ]"
+horizontal_alignment = 1
+
+[node name="ViewportArea" type="Panel" parent="ContentArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ViewportPlaceholder" type="Label" parent="ContentArea/ViewportArea"]
+layout_mode = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "[ Viewport — Plan View ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusBar" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="StatusBar"]
+layout_mode = 2
+text = "Ready — Level: Y=0"
