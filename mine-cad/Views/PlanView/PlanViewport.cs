@@ -33,6 +33,7 @@ public partial class PlanViewport : Node2D
         app.World.RegionChanged += OnRegionChanged;
         app.World.WorldCleared += OnWorldCleared;
         app.CurrentLevelChanged += OnLevelChanged;
+        app.ContextSettingsChanged += OnContextSettingsChanged;
     }
 
     public override void _ExitTree()
@@ -44,6 +45,7 @@ public partial class PlanViewport : Node2D
         app.World.RegionChanged -= OnRegionChanged;
         app.World.WorldCleared -= OnWorldCleared;
         app.CurrentLevelChanged -= OnLevelChanged;
+        app.ContextSettingsChanged -= OnContextSettingsChanged;
     }
 
     /// <summary>Triggers a full redraw (grid + blocks). Called by PlanCamera on pan/zoom.</summary>
@@ -58,6 +60,7 @@ public partial class PlanViewport : Node2D
     private void OnRegionChanged(System.Collections.Generic.IReadOnlyList<Vector3I> _) => QueueRedraw();
     private void OnWorldCleared() => QueueRedraw();
     private void OnLevelChanged(int _) => QueueRedraw();
+    private void OnContextSettingsChanged() => QueueRedraw();
 
     // ── Coordinate Mapping ──────────────────────────────────────────
 
@@ -202,12 +205,16 @@ public partial class PlanViewport : Node2D
     {
         var app = AppController.Instance;
         if (app is null) return;
+        if (!app.ContextEnabled) return;
 
         int y = app.CurrentLevel;
-        for (int depth = 1; depth <= BlueprintTheme.ContextLevelCount; depth++)
+        int count = app.ContextLevelCount;
+        float baseOpacity = app.ContextOpacity;
+
+        for (int depth = 1; depth <= count; depth++)
         {
             int contextY = y - depth;
-            float alpha = BlueprintTheme.ContextOpacityBase * (1f - depth * 0.2f);
+            float alpha = baseOpacity * (1f - depth * 0.2f);
             if (alpha <= 0f) break;
             DrawBlocksAtLevel(contextY, alpha, BlueprintTheme.ContextLineWidth);
         }
@@ -216,23 +223,33 @@ public partial class PlanViewport : Node2D
     private void DrawBlocksAtLevel(int y, float alpha, float outlineWidth)
     {
         var app = AppController.Instance;
-        if (app is null) return;
+        if (app is null || _camera is null) return;
 
         int cs = BlueprintTheme.CellSizePx;
         var cellSize = new Vector2(cs, cs);
+        float density = HatchPatterns.DensityForZoom(_camera.Zoom.X);
+        float hatchLineWidth = outlineWidth >= BlueprintTheme.CutPlaneLineWidth
+            ? BlueprintTheme.HatchLineWidthCut
+            : BlueprintTheme.HatchLineWidthContext;
 
         foreach (var (pos, block) in app.World.GetBlocksAtLevel(y))
         {
             var blockType = app.BlockRegistry.GetById(block.TypeId);
             if (blockType is null) continue;
 
-            var color = BlueprintTheme.ParseBlockColor(blockType.BlueprintColor);
-            color = color with { A = alpha };
-
+            var washColor = BlueprintTheme.ParseBlockColor(blockType.BlueprintColor)
+                with { A = alpha * BlueprintTheme.HatchWashAlpha };
+            var lineColor = BlueprintTheme.HatchLineColor with { A = alpha };
             var outlineColor = BlueprintTheme.BlockOutlineColor with { A = alpha };
             var rect = new Rect2(CellToWorld(pos.X, pos.Z), cellSize);
 
-            DrawRect(rect, color);
+            // Background wash (subtle block-color tint)
+            DrawRect(rect, washColor);
+
+            // Hatch pattern in white/light lines
+            HatchPatterns.Draw(this, blockType.HatchPattern, rect, lineColor, density, hatchLineWidth);
+
+            // Outline
             DrawRect(rect, outlineColor, false, outlineWidth);
         }
     }

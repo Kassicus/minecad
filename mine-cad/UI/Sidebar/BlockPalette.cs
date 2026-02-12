@@ -46,55 +46,48 @@ public partial class BlockPalette : VBoxContainer
 
         foreach (var category in app.BlockRegistry.GetCategories())
         {
-            // Category header
-            var header = new Label
-            {
-                Text = category
-            };
-            header.AddThemeFontSizeOverride("font_size", 12);
-            header.AddThemeColorOverride("font_color", BlueprintTheme.TextColor);
-            list.AddChild(header);
-
-            foreach (var blockType in app.BlockRegistry.GetByCategory(category))
-            {
-                var row = new HBoxContainer();
-
-                // Color swatch
-                var swatch = new ColorRect
-                {
-                    CustomMinimumSize = new Vector2(16, 16),
-                    Color = BlueprintTheme.ParseBlockColor(blockType.BlueprintColor)
-                };
-                row.AddChild(swatch);
-
-                // Spacer
-                row.AddChild(new Control { CustomMinimumSize = new Vector2(6, 0) });
-
-                // Block name button
-                var btn = new Button
-                {
-                    Text = blockType.Name,
-                    SizeFlagsHorizontal = SizeFlags.ExpandFill,
-                    Flat = true,
-                    ToggleMode = true,
-                    ButtonPressed = blockType.Id == _selectedBlockId
-                };
-
-                if (blockType.Id == _selectedBlockId)
-                    _selectedButton = btn;
-
-                int capturedId = blockType.Id;
-                btn.Pressed += () => SelectBlock(capturedId, btn);
-
-                row.AddChild(btn);
-                list.AddChild(row);
-            }
-
-            list.AddChild(new HSeparator());
+            var section = new CollapsibleSection(category);
+            PopulateCategory(section, app, category);
+            list.AddChild(section);
         }
 
         // Sync with AppController
         app.ActiveBlockChanged += OnActiveBlockChanged;
+    }
+
+    private void PopulateCategory(CollapsibleSection section, AppController app, string category)
+    {
+        foreach (var blockType in app.BlockRegistry.GetByCategory(category))
+        {
+            var row = new HBoxContainer();
+
+            // Hatch swatch
+            var color = BlueprintTheme.ParseBlockColor(blockType.BlueprintColor);
+            var swatch = new HatchSwatch(blockType.HatchPattern, color, 16f);
+            row.AddChild(swatch);
+
+            // Spacer
+            row.AddChild(new Control { CustomMinimumSize = new Vector2(6, 0) });
+
+            // Block name button
+            var btn = new Button
+            {
+                Text = blockType.Name,
+                SizeFlagsHorizontal = SizeFlags.ExpandFill,
+                Flat = true,
+                ToggleMode = true,
+                ButtonPressed = blockType.Id == _selectedBlockId
+            };
+
+            if (blockType.Id == _selectedBlockId)
+                _selectedButton = btn;
+
+            int capturedId = blockType.Id;
+            btn.Pressed += () => SelectBlock(capturedId, btn);
+
+            row.AddChild(btn);
+            section.Content.AddChild(row);
+        }
     }
 
     private void SelectBlock(int typeId, Button btn)

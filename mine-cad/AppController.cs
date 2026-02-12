@@ -54,6 +54,48 @@ public partial class AppController : Node
     }
     public event Action<int>? CurrentLevelChanged;
 
+    // ── Context Settings ────────────────────────────────────────────
+
+    private int _contextLevelCount = Rendering.BlueprintTheme.ContextLevelCount;
+    public int ContextLevelCount
+    {
+        get => _contextLevelCount;
+        set
+        {
+            value = Mathf.Clamp(value, 0, 5);
+            if (_contextLevelCount == value) return;
+            _contextLevelCount = value;
+            ContextSettingsChanged?.Invoke();
+        }
+    }
+
+    private float _contextOpacity = Rendering.BlueprintTheme.ContextOpacityBase;
+    public float ContextOpacity
+    {
+        get => _contextOpacity;
+        set
+        {
+            value = Mathf.Clamp(value, 0f, 1f);
+            if (Mathf.IsEqualApprox(_contextOpacity, value)) return;
+            _contextOpacity = value;
+            ContextSettingsChanged?.Invoke();
+        }
+    }
+
+    private bool _contextEnabled = true;
+    public bool ContextEnabled
+    {
+        get => _contextEnabled;
+        set
+        {
+            if (_contextEnabled == value) return;
+            _contextEnabled = value;
+            ContextSettingsChanged?.Invoke();
+        }
+    }
+
+    public event Action? ContextSettingsChanged;
+
     // ── File Dialogs ────────────────────────────────────────────────
 
     private FileDialog? _saveDialog;
